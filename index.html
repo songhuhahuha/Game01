@@ -2,7 +2,11 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="雷电战机" />
+  <meta name="mobile-web-app-capable" content="yes" />
   <title>雷电战机：星际护盾</title>
   <style>
     * {
@@ -28,6 +32,7 @@
       position: relative;
       width: 100vw;
       height: 100vh;
+      height: 100dvh;
       max-width: 480px;
       background: #0a101f;
       overflow: hidden;
@@ -41,7 +46,7 @@
     /* 顶部 HUD */
     #hud {
       position: absolute;
-      top: 12px;
+      top: calc(12px + env(safe-area-inset-top));
       left: 12px;
       right: 12px;
       display: flex;
@@ -81,7 +86,7 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 28px 18px 24px;
+      padding: calc(28px + env(safe-area-inset-top)) 18px calc(24px + env(safe-area-inset-bottom));
       z-index: 10;
       overflow-y: auto;
     }
@@ -425,7 +430,7 @@
   let enemyTimer = 0;
   let elapsed = 0;
   let shake = 0;
-  let frontFlash = 0; // 前卫盾牌连线高亮反馈
+  let frontFlash = 0;
 
   const player = {
     x: 0, y: 0,
@@ -441,7 +446,7 @@
   let enemies = [];
   let pickups = [];
   let particles = [];
-  let shockwaves = []; // 导弹爆炸冲击波
+  let shockwaves = [];
   let stars = [];
 
   function initStars() {
